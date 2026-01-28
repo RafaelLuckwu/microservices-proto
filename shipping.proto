@@ -1,0 +1,23 @@
+
+syntax = "proto3";
+
+option go_package = "github.com/seuuser/microservices-proto/golang/shipping";
+package shipping;
+
+message ShippingItem {
+  string product_code = 1;
+  int32 quantity = 2;
+}
+
+message CreateShippingRequest {
+  int32 order_id = 1;
+  repeated ShippingItem items = 2;
+}
+
+message CreateShippingResponse {
+  int32 delivery_days = 1;
+}
+
+service ShippingService {
+  rpc CreateShipping(CreateShippingRequest) returns (CreateShippingResponse);
+}

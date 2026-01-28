@@ -1,21 +1,21 @@
+
 syntax = "proto3";
-option go_package = "github.com/SEU_USUARIO/microservices-proto/golang/order";
 
-message OrderItemRequest {
-  int64 product_id = 1;
+option go_package = "github.com/seuuser/microservices-proto/golang/order";
+package order;
+
+message OrderItem {
+  string product_code = 1;
   int32 quantity = 2;
-  float unit_price = 3;
 }
 
-message PlaceOrderRequest {
-  int64 customer_id = 1;
-  repeated OrderItemRequest items = 2;
+message CreateOrderRequest {
+  repeated OrderItem items = 1;
 }
 
-message PlaceOrderResponse {
-  int64 order_id = 1;
+message CreateOrderResponse {
+  string status = 1;
 }
-
 service OrderService {
-  rpc PlaceOrder (PlaceOrderRequest) returns (PlaceOrderResponse);
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
 }
